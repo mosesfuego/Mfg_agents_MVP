@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.venv/
+
+# Logs and data
+data/logs/
+*.csv
+*.json
+
+# Environment and OS
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Streamlit cache
+dashboard/__pycache__/
+dashboard/.streamlit/
+

@@ -1,0 +1,37 @@
+# config/rules.yaml
+mqtt:
+  broker: "localhost"
+  port: 1883
+alerting:
+  email_enabled: true
+  smtp_server: "smtp.example.com"
+  smtp_port: 587
+  smtp_user: "you@example.com"
+  smtp_from: "noreply@example.com"
+  notify_emails:
+    - "safety.manager@example.com"
+
+thresholds:
+  default_minor_seconds: 5        # default ignore blips shorter than this
+  default_sustained_seconds: 20  # consider incident after this
+
+rules:
+  ppe_goggles:
+    minor_seconds: 5
+    sustained_seconds: 20
+    critical_contexts: ["high_voltage", "live_testing", "Lathe","Drill", "mill","grinder"]
+  ppe_gloves:
+    minor_seconds: 3
+    sustained_seconds: 15
+    critical_contexts: ["chemical_handling", "live_testing","Adhesive_handling"]
+  esd_strap:
+    minor_seconds: 2
+    sustained_seconds: 10
+    critical_contexts: ["esd_sensitive"]
+
+contexts:
+  # Example: mapping step names to "critical" flags for demo purposes
+  critical_steps:
+    - "power_on_test"
+    - "high_voltage_test"
+
